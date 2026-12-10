@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fce5eb">
+  <meta name="description" content="A little question, and a bouquet made just for you.">
+  <title>A little something for you ♡</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="effects.js" defer></script>
+  <script src="bouquet.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="magicCanvas" aria-hidden="true"></canvas>
+  <main>
+    <section class="invitation" id="invitation" aria-labelledby="question">
+      <span class="floating-heart heart-one" aria-hidden="true">♡</span>
+      <span class="floating-heart heart-two" aria-hidden="true">♡</span>
+      <span class="floating-heart heart-three" aria-hidden="true">✧</span>
+      <span class="floating-heart heart-four" aria-hidden="true">✧</span>
+      <p class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
+      <button class="bear-art" id="bearButton" type="button" aria-label="Give the little bear some love">
+        <svg viewBox="0 0 280 250" role="img" aria-label="A little bear holding a pink flower">
+          <ellipse cx="140" cy="232" rx="74" ry="9" fill="#d8899b" opacity=".13"/>
+          <g stroke="#805b4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="141" cy="184" rx="52" ry="47" fill="#cba384"/>
+            <ellipse cx="114" cy="219" rx="23" ry="15" fill="#d7b596"/>
+            <ellipse cx="171" cy="219" rx="23" ry="15" fill="#d7b596"/>
+            <circle cx="85" cy="68" r="24" fill="#cba384"/>
+            <circle cx="195" cy="68" r="24" fill="#cba384"/>
+            <circle cx="85" cy="68" r="13" fill="#eac4b0" stroke="none"/>
+            <circle cx="195" cy="68" r="13" fill="#eac4b0" stroke="none"/>
+            <path d="M68 111C68 65 100 49 140 49S212 65 212 111C212 154 182 171 140 171S68 154 68 111Z" fill="#dbb798"/>
+            <ellipse cx="140" cy="133" rx="25" ry="20" fill="#efd4b8" stroke="none"/>
+            <ellipse cx="112" cy="112" rx="4" ry="5" fill="#574135" stroke="none"/>
+            <ellipse cx="169" cy="112" rx="4" ry="5" fill="#574135" stroke="none"/>
+            <path d="M135 126Q140 122 145 126Q144 131 140 132Q136 131 135 126" fill="#574135" stroke="none"/>
+            <path d="M140 132V137M140 137Q134 142 130 137M140 137Q146 142 150 137" fill="none" stroke-width="2"/>
+            <ellipse cx="94" cy="130" rx="12" ry="7" fill="#e99b9d" stroke="none" opacity=".75"/>
+            <ellipse cx="186" cy="130" rx="12" ry="7" fill="#e99b9d" stroke="none" opacity=".75"/>
+            <path d="M107 179Q89 158 80 174Q74 191 103 202M177 178Q189 163 199 177Q201 190 181 199" fill="#dbb798"/>
+          </g>
+          <g class="bear-flower">
+            <path d="M123 210Q131 177 118 148" fill="none" stroke="#65845d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M126 190Q104 190 104 173Q122 172 126 190M126 178Q145 179 149 160Q130 158 126 178" fill="#88a779"/>
+            <g fill="#eb83a2" stroke="#c45d7f" stroke-width="1.5">
+              <ellipse cx="117" cy="137" rx="10" ry="16"/>
+              <ellipse cx="117" cy="137" rx="10" ry="16" transform="rotate(72 117 148)"/>
+              <ellipse cx="117" cy="137" rx="10" ry="16" transform="rotate(144 117 148)"/>
+              <ellipse cx="117" cy="137" rx="10" ry="16" transform="rotate(216 117 148)"/>
+              <ellipse cx="117" cy="137" rx="10" ry="16" transform="rotate(288 117 148)"/>
+              <circle cx="117" cy="148" r="7" fill="#ffe2a1" stroke="#d8b877"/>
+            </g>
+          </g>
+          <path d="M222 40C211 26 196 43 222 59C248 43 233 26 222 40Z" fill="#dd7f9a"/>
+        </svg>
+      </button>
+      <h1 id="question">Flowers for you?</h1>
+      <p class="intro">I made you a little surprise.<br>Will you accept it?</p>
+      <div class="choices" id="choices">
+        <button class="yes-button" id="yesButton" type="button">Yes, please <span aria-hidden="true">♡</span></button>
+        <button class="no-button" id="noButton" type="button">No</button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">a tiny question. a whole lot of love.</p>
+      <p class="bottom-note">made with love <span aria-hidden="true">♡</span></p>
+    </section>
+
+    <section class="reveal" id="reveal" aria-labelledby="revealTitle" hidden>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <header class="reveal-heading">
+        <p class="eyebrow">EVERY PETAL, JUST FOR YOU</p>
+        <h2 id="revealTitle" tabindex="-1">You deserve flowers.</h2>
+        <p>A little garden of love, made just for you.</p>
+      </header>
+      <div class="garden-stage">
+        <div class="garden-halo" aria-hidden="true"></div>
+        <div class="bouquet" id="bouquet" role="group" aria-label="Interactive bouquet" aria-describedby="gardenHint"></div>
+      </div>
+      <p class="garden-hint" id="gardenHint">Drag a flower to make it yours · tap for a little magic</p>
+      <p class="sr-only" id="gardenStatus" aria-live="polite"></p>
+      <footer class="reveal-footer">
+        <div class="palette-picker" role="group" aria-label="Flower colors">
+          <button class="palette active" data-palette="blush" aria-pressed="true"><span class="swatch blush"></span>Blush</button>
+          <button class="palette" data-palette="lavender" aria-pressed="false"><span class="swatch lavender"></span>Lavender</button>
+          <button class="palette" data-palette="sunset" aria-pressed="false"><span class="swatch sunset"></span>Sunset</button>
+        </div>
+        <div class="garden-actions">
+          <button class="magic-button" id="magicButton" type="button"><span aria-hidden="true">✧</span> A little more magic</button>
+          <button class="arrange-button" id="arrangeButton" type="button">Bloom again</button>
+        </div>
+        <p>Some flowers fade. These are always yours.</p>
+        <a class="message-link" href="mela.html">A message for you <span aria-hidden="true">♡</span></a>
+        <button class="replay-button" id="replayButton" type="button">One more time <span aria-hidden="true">♡</span></button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

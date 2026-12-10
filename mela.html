@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fce5eb">
+  <meta name="description" content="MELA — four little letters, and everything I want you to know.">
+  <title>MELA · Every letter is for you ♡</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mela.css">
+  <script src="effects.js" defer></script>
+  <script src="mela.js" defer></script>
+</head>
+<body class="letters-page">
+  <canvas id="magicCanvas" aria-hidden="true"></canvas>
+  <div class="letter-decoration decoration-one" aria-hidden="true">♡</div>
+  <div class="letter-decoration decoration-two" aria-hidden="true">✧</div>
+  <div class="letter-decoration decoration-three" aria-hidden="true">♡</div>
+  <nav class="letter-nav" aria-label="Page navigation">
+    <a href="index.html#flowers">Back to your flowers</a>
+    <span>WITH LOVE, ALWAYS <span aria-hidden="true">♡</span></span>
+  </nav>
+  <main class="letters-main">
+    <header class="letters-heading">
+      <p class="eyebrow">A NAME THAT MEANS SO MUCH TO ME</p>
+      <h1 aria-label="MELA"><span style="--i:0">M</span><span style="--i:1">E</span><span style="--i:2">L</span><span style="--i:3">A</span></h1>
+      <p class="letters-subtitle">Four letters. So many reasons to love you.</p>
+      <p class="letters-instruction">A little message is tucked inside each letter. Tap to open.</p>
+    </header>
+
+    <div class="letter-grid">
+      <details class="love-letter" data-letter="M" style="--i:0">
+        <summary aria-controls="message-m">
+          <span class="letter-topline"><span>FOR YOU</span><span class="read-mark" aria-hidden="true">♡</span></span>
+          <span class="monogram" aria-hidden="true">M</span>
+          <span class="letter-caption">Meeting you</span>
+          <span class="letter-seal" aria-hidden="true">♡</span>
+          <span class="letter-prompt"><span class="when-closed">Open this letter</span><span class="when-open">Close this letter</span></span>
+          <span class="sr-only">M — Meeting you</span>
+        </summary>
+        <div class="letter-message" id="message-m">
+          <p><strong>Meeting you</strong> was one of the most beautiful things that happened in my life.</p>
+          <span class="letter-signoff" aria-hidden="true">yours, with love</span>
+        </div>
+      </details>
+
+      <details class="love-letter" data-letter="E" style="--i:1">
+        <summary aria-controls="message-e">
+          <span class="letter-topline"><span>FOR YOU</span><span class="read-mark" aria-hidden="true">♡</span></span>
+          <span class="monogram" aria-hidden="true">E</span>
+          <span class="letter-caption">Every moment</span>
+          <span class="letter-seal" aria-hidden="true">♡</span>
+          <span class="letter-prompt"><span class="when-closed">Open this letter</span><span class="when-open">Close this letter</span></span>
+          <span class="sr-only">E — Every moment</span>
+        </summary>
+        <div class="letter-message" id="message-e">
+          <p><strong>Every moment</strong> with you becomes a memory I want to keep forever.</p>
+          <span class="letter-signoff" aria-hidden="true">yours, with love</span>
+        </div>
+      </details>
+
+      <details class="love-letter" data-letter="L" style="--i:2">
+        <summary aria-controls="message-l">
+          <span class="letter-topline"><span>FOR YOU</span><span class="read-mark" aria-hidden="true">♡</span></span>
+          <span class="monogram" aria-hidden="true">L</span>
+          <span class="letter-caption">Loving you</span>
+          <span class="letter-seal" aria-hidden="true">♡</span>
+          <span class="letter-prompt"><span class="when-closed">Open this letter</span><span class="when-open">Close this letter</span></span>
+          <span class="sr-only">L — Loving you</span>
+        </summary>
+        <div class="letter-message" id="message-l">
+          <p><strong>Loving you</strong> is something I will never regret, no matter what life brings.</p>
+          <span class="letter-signoff" aria-hidden="true">yours, with love</span>
+        </div>
+      </details>
+
+      <details class="love-letter" data-letter="A" style="--i:3">
+        <summary aria-controls="message-a">
+          <span class="letter-topline"><span>FOR YOU</span><span class="read-mark" aria-hidden="true">♡</span></span>
+          <span class="monogram" aria-hidden="true">A</span>
+          <span class="letter-caption">Always remember</span>
+          <span class="letter-seal" aria-hidden="true">♡</span>
+          <span class="letter-prompt"><span class="when-closed">Open this letter</span><span class="when-open">Close this letter</span></span>
+          <span class="sr-only">A — Always remember</span>
+        </summary>
+        <div class="letter-message" id="message-a">
+          <p><strong>Always remember</strong> that you are special, appreciated, and loved more than words could ever express.</p>
+          <span class="letter-signoff" aria-hidden="true">yours, with love</span>
+        </div>
+      </details>
+    </div>
+
+    <footer class="letters-footer">
+      <button id="openLetters" class="open-letters" type="button" hidden>Open all four letters <span aria-hidden="true">♡</span></button>
+      <p id="letterProgress" class="letter-progress" aria-live="polite"></p>
+      <div class="closing-message" id="closingMessage" hidden>
+        <span class="closing-heart" aria-hidden="true">♡</span>
+        <p>Every letter leads back to you.</p>
+        <span>And every word comes from my heart.</span>
+      </div>
+      <a class="flowers-return" href="index.html#flowers">Your flowers are still waiting for you <span aria-hidden="true">♡</span></a>
+    </footer>
+  </main>
+</body>
+</html>
